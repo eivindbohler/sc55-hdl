@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+harness/obj_dir/
+harness/obj_rtl/
+__pycache__/
+.DS_Store
+sm37450/harness/obj_dir/
+sm37450/harness/obj_perf/
+h8532/harness/obj_dir/
+h8532/harness/obj_perf/
+h8532/harness/obj_dbg/
