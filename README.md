@@ -110,12 +110,22 @@ image is absent. The SHA-256 digests of the images are listed in these places.
 
 ## Running the test benches
 
-The test benches need Verilator 5 and a C++17 compiler. Each `harness/README.md`
-describes its bench in full. In the commands below, `ROM_DIR` is a placeholder
-for the directory that holds your ROM images. The file names under it are
-examples, except `wave0.bin`, `wave1.bin` and `wave2.bin`, which the PCM bench
-requires. The two PCM generations use the same wave file names, so they need
-separate directories.
+The test benches need Verilator 5 and a C++17 compiler. `tools/test.sh` runs
+all four at both bus latencies and checks the counts in the tables below:
+
+```
+tools/test.sh
+ROM_DIR=/path/to/rollin-llama/roms tools/test.sh
+```
+
+The second form reads the ROM images from a directory in the layout of
+Rollin' Llama's `roms/`. The header of `tools/test.sh` lists the file names.
+
+Each `harness/README.md` describes its bench in full. In the commands below,
+`ROM_DIR` is a placeholder for the directory that holds your ROM images. The
+file names under it are examples, except `wave0.bin`, `wave1.bin` and
+`wave2.bin`, which the PCM bench requires. The two PCM generations use the
+same wave file names, so they need separate directories.
 
 PCM chip.
 
@@ -164,6 +174,11 @@ latencies. A bench that skips cases exits with status 3. Add
 | PCM chip, mk2 | 1797 | 1302 | 0 | 495 |
 | Sub-MCU | 700 | 688 | 0 | 12 |
 | Main processor | 4339 | 4337 | 0 | 2 |
+
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) describes which tests to run for a change
+and what to put in a pull request.
 
 ## Target
 
